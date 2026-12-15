@@ -59,17 +59,16 @@ SCENES = [
 
 
 def load_arabic_font(size):
-    font_roots = (Path("/usr/share/fonts"),)
+    font_root = Path("/usr/share/fonts")
     preferred_names = (
         "NotoSansArabic-Regular.ttf",
         "NotoNaskhArabic-Regular.ttf",
         "DejaVuSans.ttf",
     )
-    for root in font_roots:
-        for name in preferred_names:
-            matches = list(root.rglob(name))
-            if matches:
-                return ImageFont.truetype(str(matches[0]), size)
+    for name in preferred_names:
+        matches = list(font_root.rglob(name))
+        if matches:
+            return ImageFont.truetype(str(matches[0]), size)
     raise FileNotFoundError(
         "No Arabic-capable font found. Install fonts-noto-core or fonts-dejavu-core."
     )
